@@ -1,220 +1,68 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ParticleBackground from '@/components/ParticleBackground';
-import MagneticButton from '@/components/MagneticButton';
-import { ChevronDown, Mail, Github, Linkedin } from 'lucide-react';
+import type { CSSProperties } from 'react';
 
-gsap.registerPlugin(ScrollTrigger);
+export const CV_URL = '/Robel_Bekele_Master_CV.pdf';
+export const EMAIL = 'robel4872@gmail.com';
 
-const Hero: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const nameRef = useRef<HTMLHeadingElement>(null);
-  const titleRef = useRef<HTMLParagraphElement>(null);
-  const taglineRef = useRef<HTMLParagraphElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const scrollIndicatorRef = useRef<HTMLDivElement>(null);
+type Kind = 'past' | 'current' | 'next';
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const name = nameRef.current;
-    const title = titleRef.current;
-    const tagline = taglineRef.current;
-    const cta = ctaRef.current;
-    const scrollIndicator = scrollIndicatorRef.current;
+// Career as a state machine; each edge is labelled with when that state began.
+const states: { name: string; note: string; href: string; since: string; kind: Kind }[] = [
+  { name: 'kristianstad', note: 'B.Sc. Computer Science', href: '#education', since: 'aug 2022', kind: 'past' },
+  { name: 'luday', note: 'Full-stack intern', href: '#luday', since: 'jun 2024', kind: 'past' },
+  { name: 'youngstival', note: 'Android engineer', href: '#youngstival', since: 'oct 2024', kind: 'past' },
+  { name: 'gothenburg', note: 'M.Sc. Software Engineering', href: '#education', since: 'aug 2025', kind: 'past' },
+  { name: 'volvo', note: 'AI engineering intern, now', href: '#volvo', since: 'sep 2026', kind: 'current' },
+  { name: 'thesis', note: 'M.Sc. thesis at Volvo Group', href: '#volvo', since: 'jan 2027', kind: 'next' },
+  { name: 'available', note: 'Full-time roles', href: '#contact', since: 'jun 2027', kind: 'next' },
+];
 
-    if (!section || !name || !title || !tagline || !cta || !scrollIndicator) return;
-
-    const ctx = gsap.context(() => {
-      // Initial states
-      gsap.set(name, { opacity: 0, y: 100, rotateX: 45 });
-      gsap.set(title, { opacity: 0, filter: 'blur(20px)' });
-      gsap.set(tagline, { opacity: 0, y: 30 });
-      gsap.set(cta.children, { opacity: 0, y: 20 });
-      gsap.set(scrollIndicator, { opacity: 0, y: -20 });
-
-      // Entrance timeline
-      const tl = gsap.timeline({ delay: 0.5 });
-
-      tl.to(name, {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        duration: 1.2,
-        ease: 'power3.out',
-      })
-        .to(
-          title,
-          {
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 1,
-            ease: 'power2.out',
-          },
-          '-=0.6'
-        )
-        .to(
-          tagline,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-          },
-          '-=0.5'
-        )
-        .to(
-          cta.children,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: 'power3.out',
-          },
-          '-=0.3'
-        )
-        .to(
-          scrollIndicator,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power2.out',
-          },
-          '-=0.2'
-        );
-
-      // Scroll-triggered exit animation
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 1,
-        onUpdate: (self) => {
-          const progress = self.progress;
-          gsap.to(name, {
-            y: -progress * 200,
-            opacity: 1 - progress,
-            duration: 0.1,
-          });
-          gsap.to(title, {
-            y: -progress * 150,
-            opacity: 1 - progress,
-            duration: 0.1,
-          });
-          gsap.to(tagline, {
-            y: -progress * 100,
-            opacity: 1 - progress,
-            duration: 0.1,
-          });
-        },
-      });
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
-  const scrollToAbout = () => {
-    const aboutSection = document.getElementById('about');
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
+export default function Hero() {
   return (
-    <section
-      ref={sectionRef}
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Particle Background */}
-      <ParticleBackground />
-
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        {/* Name */}
-        <h1
-          ref={nameRef}
-          className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-medium tracking-tight text-offwhite mb-4"
-          style={{ perspective: '1000px' }}
-        >
-          ROBEL YONAS
-        </h1>
-
-        {/* Title */}
-        <p
-          ref={titleRef}
-          className="text-xl sm:text-2xl md:text-3xl font-body font-light text-primary mb-6 tracking-wide"
-        >
-          Software Engineer & Problem Solver
+    <section id="top" className="hero wrap">
+      <div>
+        <h1 className="hero-name">Robel Yonas</h1>
+        <p className="hero-lead">
+          Software engineer in Gothenburg. At Volvo Group I build AI pipelines that turn loosely written
+          requirements into specifications a machine can check.
         </p>
-
-        {/* Tagline */}
-        <p
-          ref={taglineRef}
-          className="text-base sm:text-lg md:text-xl font-body text-offwhite-muted max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          M.Sc. Software Engineering Student
-          <br />
-          <span className="text-sm sm:text-base">
-            Building data pipelines that process millions of records. Transforming complex data into intelligent solutions.
-          </span>
+        <p className="hero-meta">
+          M.Sc. student at the University of Gothenburg, available for full-time roles from June 2027. I
+          work in Swedish and English.
         </p>
-
-        {/* CTA Buttons */}
-        <div ref={ctaRef} className="flex flex-wrap items-center justify-center gap-4 mb-16">
-          <MagneticButton
-            href="mailto:robel4872@gmail.com"
-            className="px-8 py-3 bg-primary text-white font-body font-medium rounded-full hover:bg-burnt-dark transition-colors duration-300"
-            data-cursor-text="Email"
-          >
-            <Mail className="w-4 h-4 mr-2" />
-            Get in Touch
-          </MagneticButton>
-
-          <MagneticButton
-            href="https://github.com/RobelYonas"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 py-3 border border-offwhite/30 text-offwhite font-body font-medium rounded-full hover:border-primary hover:text-primary transition-colors duration-300"
-            data-cursor-text="GitHub"
-          >
-            <Github className="w-4 h-4 mr-2" />
-            View GitHub
-          </MagneticButton>
-
-          <MagneticButton
-            href="https://www.linkedin.com/in/robel-yonas/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 py-3 border border-offwhite/30 text-offwhite font-body font-medium rounded-full hover:border-primary hover:text-primary transition-colors duration-300"
-            data-cursor-text="LinkedIn"
-          >
-            <Linkedin className="w-4 h-4 mr-2" />
+        <div className="actions">
+          <a className="btn" href={`mailto:${EMAIL}`}>
+            Email me
+          </a>
+          <a className="btn btn-quiet" href={CV_URL} download>
+            Download CV
+          </a>
+          <a href="https://github.com/RobelYonas" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/robel-yonas/" target="_blank" rel="noreferrer">
             LinkedIn
-          </MagneticButton>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div
-          ref={scrollIndicatorRef}
-          className="absolute bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center cursor-pointer"
-          onClick={scrollToAbout}
-        >
-          <span className="text-xs text-offwhite-muted mb-2 font-body tracking-widest uppercase">
-            Scroll
-          </span>
-          <div className="animate-bounce">
-            <ChevronDown className="w-5 h-5 text-primary" />
-          </div>
+          </a>
         </div>
       </div>
 
-      {/* Gradient overlay at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-charcoal to-transparent pointer-events-none" />
+      <figure className="sm">
+        <figcaption className="sm-caption">
+          My path so far, drawn as a state machine. Select a state to read more.
+        </figcaption>
+        <ol className="sm-list">
+          {states.map((s, i) => (
+            <li key={s.name} className="sm-step" data-kind={s.kind} style={{ '--i': i } as CSSProperties}>
+              <span className="sm-edge" aria-hidden="true">
+                <span className="sm-label">{s.since}</span>
+              </span>
+              <a href={s.href} className="sm-node" aria-current={s.kind === 'current' ? 'step' : undefined}>
+                {s.name}
+              </a>
+              <span className="sm-note">{s.note}</span>
+            </li>
+          ))}
+        </ol>
+      </figure>
     </section>
   );
-};
-
-export default Hero;
+}

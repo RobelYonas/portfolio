@@ -1,74 +1,51 @@
-import { useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Analytics } from "@vercel/analytics/react"
-
-// Hooks
-import { useLenis } from '@/hooks/useLenis';
-
-// Components
-import CustomCursor from '@/components/CustomCursor';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
-
-// Sections
+import { Analytics } from '@vercel/analytics/react';
 import Hero from '@/sections/Hero';
-import About from '@/sections/About';
-import Experience from '@/sections/Experience';
+import Work from '@/sections/Work';
 import Projects from '@/sections/Projects';
+import Skills from '@/sections/Skills';
 import Education from '@/sections/Education';
-import Testimonials from '@/sections/Testimonials';
+import Recommendations from '@/sections/Recommendations';
 import Contact from '@/sections/Contact';
 
-gsap.registerPlugin(ScrollTrigger);
+const links = [
+  ['Work', '#work'],
+  ['Projects', '#projects'],
+  ['Skills', '#skills'],
+  ['Education', '#education'],
+  ['Contact', '#contact'],
+];
 
-function App() {
-  // Initialize smooth scroll
-  useLenis();
-
-  useEffect(() => {
-    // Refresh ScrollTrigger on load
-    ScrollTrigger.refresh();
-
-    // Handle reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      gsap.globalTimeline.timeScale(0);
-    }
-
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
-  }, []);
-
+export default function App() {
   return (
-    <div className="relative min-h-screen bg-charcoal text-offwhite overflow-x-hidden">
-      {/* Noise texture overlay */}
-      <div className="noise-overlay" />
+    <>
+      <header className="topbar">
+        <nav className="wrap topbar-inner" aria-label="Main">
+          <a href="#top" className="topbar-name">
+            Robel Yonas
+          </a>
+          <ul className="topbar-links">
+            {links.map(([label, href]) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
 
-      {/* Custom cursor */}
-      <CustomCursor />
-
-      {/* Navigation */}
-      <Navigation />
-
-      {/* Main content */}
       <main>
         <Hero />
-        <About />
-        <Experience />
+        <Work />
         <Projects />
+        <Skills />
         <Education />
-        <Testimonials />
+        <Recommendations />
         <Contact />
       </main>
 
-      {/* Footer */}
-      <Footer />
+      <footer className="footer wrap">© {new Date().getFullYear()} Robel Yonas</footer>
 
       <Analytics />
-    </div>
+    </>
   );
 }
-
-export default App;
