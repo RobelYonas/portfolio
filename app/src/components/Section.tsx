@@ -6,8 +6,20 @@ export function Section({ id, title, children }: { id: string; title: string; ch
       <h2 id={`${id}-title`} className="section-title">
         {title}
       </h2>
-      <div>{children}</div>
+      {children}
     </section>
+  );
+}
+
+// A stageshow illustration: screen readers get the description, not the faux UI inside
+export function Figure({ label, caption, children }: { label: string; caption?: string; children: ReactNode }) {
+  return (
+    <figure className="figure">
+      <div role="img" aria-label={label}>
+        <div aria-hidden="true">{children}</div>
+      </div>
+      {caption && <figcaption className="figure-caption">{caption}</figcaption>}
+    </figure>
   );
 }
 
