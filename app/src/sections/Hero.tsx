@@ -4,10 +4,15 @@ import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(SplitText);
 
-export const CV_URL = '/Robel_Bekele_Master_CV.pdf';
 export const EMAIL = 'robel4872@gmail.com';
 
-const PLACES = ['Volvo Group', 'Luday', 'Youngstival', 'University of Gothenburg', 'Kristianstad University'];
+const PLACES: [string, string][] = [
+  ['Volvo Group', '2026 to now'],
+  ['Luday', '2024'],
+  ['Youngstival', '2024 to 2025'],
+  ['University of Gothenburg', '2025 to 2027'],
+  ['Kristianstad University', '2022 to 2025'],
+];
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -44,9 +49,6 @@ export default function Hero() {
           </p>
           <div className="links">
             <a href={`mailto:${EMAIL}`}>Email me</a>
-            <a href={CV_URL} download>
-              Download CV
-            </a>
             <a href="https://github.com/RobelYonas" target="_blank" rel="noreferrer">
               GitHub
             </a>
@@ -60,8 +62,11 @@ export default function Hero() {
       <div className="worked">
         <p className="worked-caption">Where I've worked and studied</p>
         <ul className="worked-grid">
-          {PLACES.map((p) => (
-            <li key={p}>{p}</li>
+          {PLACES.map(([place, years]) => (
+            <li key={place}>
+              {place}
+              <span className="worked-years">{years}</span>
+            </li>
           ))}
         </ul>
       </div>

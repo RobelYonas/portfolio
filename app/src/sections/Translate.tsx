@@ -23,7 +23,7 @@ const SPEC: { line: string; key?: Key | "check" }[] = [
   { line: "state Returning", key: "b" },
   { line: "  reach Parked within 2 s", key: "c" },
   { line: "final state Parked", key: "b" },
-  { line: "check  ignition_off ⇒ Parked ≤ 2 s", key: "check" },
+  { line: "LTL  G(ignition_off → F≤2s Parked)", key: "check" },
 ];
 const STEPS: (Key | "check")[] = ["a", "b", "c", "check"];
 

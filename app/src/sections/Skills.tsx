@@ -3,18 +3,18 @@ import { Section } from '@/components/Section';
 const groups: [string, string][] = [
   ['Languages and frameworks', 'Python, TypeScript, Node.js, React, Next.js, Kotlin, SQL'],
   [
-    'AI, verification and data',
-    'LLM pipelines, requirements autoformalization, state machines, automated verification workflows, scikit-learn, XGBoost, SHAP, pandas, OpenCV, ML pipeline engineering',
+    'AI and data',
+    'LLM pipelines, automated verification workflows, ML pipeline engineering, pandas, scikit-learn, XGBoost, SHAP, OpenCV',
   ],
   [
     'Cloud, CI/CD and DevOps',
-    'GitLab CI/CD, GitHub Actions, Bitbucket, Docker, Kubernetes, Google Cloud Platform, GKE, Helm, GitOps, canary releases, Prometheus, Microsoft Azure Web Apps, Linux and Bash, AWS Cloud Practitioner (in progress)',
+    'Docker, Kubernetes, Google Cloud Platform (GKE), Helm, GitLab CI/CD, GitHub Actions, Bitbucket, GitOps, canary releases, Prometheus, Microsoft Azure Web Apps, basic Linux and Bash, AWS (Cloud Practitioner in progress)',
   ],
   [
     'APIs, databases and tools',
-    'REST API design, GraphQL, MongoDB, Firebase Firestore, Playwright, Jira, Confluence',
+    'REST API design, GraphQL (academic), MongoDB, Firebase Firestore, Playwright end-to-end testing, Jira, Confluence',
   ],
-  ['Spoken languages', 'Swedish, English, Amharic'],
+  ['Spoken languages', 'English, Swedish, Amharic'],
 ];
 
 export default function Skills() {

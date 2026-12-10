@@ -283,6 +283,15 @@ a:hover {
   line-height: 1.1;
 }
 
+.worked-years {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* The translation: a requirement and the spec it becomes, paired by colour */
 :root {
   --hl-a: #ffe066;
@@ -676,10 +685,27 @@ a:hover {
   color: var(--muted);
 }
 
-/* Recommendations */
+/* Recommendations: three short pull quotes, the full letters on request */
+.quotes {
+  display: grid;
+  gap: 3rem 2.5rem;
+  padding-top: 2.5rem;
+}
+
+@media (min-width: 1000px) {
+  .quotes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .quote {
-  max-width: 46rem;
+  display: flex;
+  flex-direction: column;
   margin: 0;
+}
+
+.quote blockquote {
+  flex: 1;
 }
 
 .quote blockquote {
@@ -688,8 +714,16 @@ a:hover {
 
 .quote-lead {
   font-family: var(--serif);
-  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
-  line-height: 1.3;
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  line-height: 1.2;
+}
+
+.quote-lead::before {
+  content: '“';
+}
+
+.quote-lead::after {
+  content: '”';
 }
 
 .quote details {

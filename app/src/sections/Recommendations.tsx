@@ -3,6 +3,7 @@ import { Section } from '@/components/Section';
 const recommendations = [
   {
     name: 'Tim Omorogieva',
+    pull: 'His code was not only effective but cleanly written and well-documented.',
     role: 'Founder, Youngstival',
     date: 'April 2025',
     image: '/tim-omorogieva.png',
@@ -14,6 +15,7 @@ const recommendations = [
   },
   {
     name: 'Fredrick Onwuegbuzie',
+    pull: 'He picks up new technologies quickly and writes clean, maintainable code.',
     role: 'Software development student, Kristianstad University',
     date: 'March 2025',
     image: '/fredrick-onwuegbuzie.png',
@@ -26,6 +28,7 @@ const recommendations = [
   },
   {
     name: 'David Okeke',
+    pull: 'Robel has consistently demonstrated strong problem-solving abilities, technical expertise, and a passion for innovation.',
     role: 'Software developer',
     date: 'March 2025',
     image: '/david-okeke.png',
@@ -42,14 +45,14 @@ const recommendations = [
 export default function Recommendations() {
   return (
     <Section id="recommendations" title="Recommendations">
-      <div className="stack">
-        {recommendations.map(({ name, role, date, image, linkedin, paragraphs: [first, ...rest] }) => (
+      <div className="quotes">
+        {recommendations.map(({ name, role, date, image, linkedin, pull, paragraphs }) => (
           <figure key={name} className="quote">
             <blockquote>
-              <p className="quote-lead">{first}</p>
+              <p className="quote-lead">{pull}</p>
               <details>
                 <summary>Read the full recommendation</summary>
-                {rest.map((p) => (
+                {paragraphs.map((p) => (
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
               </details>

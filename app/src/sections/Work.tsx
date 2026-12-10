@@ -39,17 +39,17 @@ export default function Work() {
         >
           <ul>
             <li>
-              Researched how LLMs can turn informal, natural-language requirements for safety-critical
-              embedded software into structured, machine-checkable specifications built on state machines.
+              Evaluate whether AI can translate plain-English engineering rules into machine-readable logic
+              (LTL formulas and state machines), by adapting open-source Python code from 10+ research papers
+              and running it on automotive functional requirements.
             </li>
             <li>
-              Ran gap analyses comparing prompting and verification techniques on feasibility, translation
-              accuracy and failure modes under real embedded-engineering constraints.
+              Compare each method's strengths, weaknesses and accuracy gaps, using AI-assisted checks that
+              verify whether a generated formula still matches the original requirement.
             </li>
             <li>
-              Designed the architecture blueprint and feasibility roadmap for an internal AI pipeline,
-              covering automated verification loops, risk mitigation and tooling recommendations for
-              engineering teams.
+              Combine the strongest methods into a technical plan for my M.Sc. thesis: building and testing a
+              custom requirements pipeline.
             </li>
           </ul>
           <p className="muted">Continuing as an M.Sc. thesis student, January to May 2027.</p>

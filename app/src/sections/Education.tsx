@@ -15,6 +15,10 @@ export default function Education() {
             Focus on architectures for scale-out systems (Docker, Kubernetes, GKE, Helm, GitLab CI/CD,
             GitOps), data-intensive systems and requirements engineering.
           </p>
+          <p className="muted">
+            Course representative for the Software Evolution Project (DAT266/DIT265): I gather classmates'
+            feedback and present it to the course leadership.
+          </p>
         </Entry>
 
         <Entry
