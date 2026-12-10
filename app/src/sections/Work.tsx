@@ -1,9 +1,35 @@
+import { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Section, Entry } from '@/components/Section';
 
+gsap.registerPlugin(ScrollTrigger);
+
+export const WORK_COUNT = 4;
+
 export default function Work() {
+  const list = useRef<HTMLDivElement>(null);
+
+  // The rail draws as you read down the jobs, and each job's dot fills as you reach it
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      el.classList.add('tl-anim');
+      gsap.fromTo(el.querySelector('.tl-rail'), { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 70%', end: 'bottom 70%', scrub: true } });
+      el.querySelectorAll('.entry').forEach((entry) =>
+        ScrollTrigger.create({ trigger: entry, start: 'top 70%', toggleClass: { targets: entry, className: 'is-on' } }),
+      );
+      return () => el.classList.remove('tl-anim');
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
-    <Section id="work" title="Work">
-      <div className="stack">
+    <Section id="work" title="Work" count={WORK_COUNT}>
+      <div ref={list} className="stack timeline">
+        <span className="tl-rail" aria-hidden="true" />
         <Entry
           id="volvo"
           when="Sep 2026 – now"

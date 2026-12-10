@@ -1,47 +1,70 @@
-import { Figure } from '@/components/Section';
-import SpecFigure from '@/figures/SpecFigure';
+import { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { SplitText } from 'gsap/SplitText';
+
+gsap.registerPlugin(SplitText);
 
 export const CV_URL = '/Robel_Bekele_Master_CV.pdf';
 export const EMAIL = 'robel4872@gmail.com';
 
+const PLACES = ['Volvo Group', 'Luday', 'Youngstival', 'University of Gothenburg', 'Kristianstad University'];
+
 export default function Hero() {
+  const root = useRef<HTMLElement>(null);
+
+  // The page's one unprompted moment: the headline rises out of its masks on load
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const split = SplitText.create(el.querySelector('.hero-head'), { type: 'words', mask: 'words' });
+      gsap.from(split.words, { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.05, delay: 0.1 });
+      gsap.from(el.querySelectorAll('.hero-sub > *'), { opacity: 0, y: 14, duration: 0.8, ease: 'power3.out', stagger: 0.08, delay: 0.55 });
+      return () => split.revert();
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id="top" className="hero wrap">
-      <div>
-        <h1 className="hero-name">
-          <span>Robel</span>
-          <span>Yonas</span>
-        </h1>
-        <p className="hero-lead">
-          I build AI pipelines that turn loosely written requirements into specifications a machine can
-          check.
+    <section ref={root} id="top" className="hero wrap">
+      <h1 className="hero-head">
+        <span>Plain requirements in,</span>
+        <span>checkable specs out.</span>
+      </h1>
+
+      <div className="hero-sub">
+        <p className="hero-intro">
+          I'm Robel Yonas, a software engineer in Gothenburg. At Volvo Group I research how LLMs turn requirements
+          for safety-critical software into specifications a machine can verify.
         </p>
-        <p className="hero-meta">
-          Software engineer intern at Volvo Group in Gothenburg, writing my M.Sc. thesis there in 2027.
-          Available for full-time roles from June 2027.
-        </p>
-        <div className="actions">
-          <a className="btn" href={`mailto:${EMAIL}`}>
-            Email me
-          </a>
-          <a className="btn btn-quiet" href={CV_URL} download>
-            Download CV
-          </a>
-          <a href="https://github.com/RobelYonas" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/robel-yonas/" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
+        <div>
+          <p className="hero-meta">
+            M.Sc. student at the University of Gothenburg. Available for full-time roles from June 2027.
+          </p>
+          <div className="links">
+            <a href={`mailto:${EMAIL}`}>Email me</a>
+            <a href={CV_URL} download>
+              Download CV
+            </a>
+            <a href="https://github.com/RobelYonas" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/robel-yonas/" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+          </div>
         </div>
       </div>
 
-      <Figure
-        label="Animation: a written wiper requirement is formalized into a three-state machine (wiping, returning, parked) and two properties are verified."
-        caption="A made-up requirement, formalized and verified. This is the kind of workflow I research at Volvo."
-      >
-        <SpecFigure />
-      </Figure>
+      <div className="worked">
+        <p className="worked-caption">Where I've worked and studied</p>
+        <ul className="worked-grid">
+          {PLACES.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

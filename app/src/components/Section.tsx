@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function Section({ id, title, count, children }: { id: string; title: string; count?: number; children: ReactNode }) {
   return (
     <section id={id} className="section wrap" aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="section-title">
         {title}
+        {count !== undefined && <sup>{count}</sup>}
       </h2>
       {children}
     </section>
